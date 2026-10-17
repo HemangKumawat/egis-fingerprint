@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later. Compatible action IDs/defaults credit the FPrint Project,
+     Joshua Grisham and Benjamin Berg. Authorization is enforced in Rust. -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>Egis fingerprint candidate</vendor>
+  <action id="net.reactivated.fprint.device.verify">
+    <description>Verify an Egis fingerprint</description>
+    <message>Authentication is required to verify a fingerprint.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="net.reactivated.fprint.device.enroll">
+    <description>Enroll or delete an Egis fingerprint</description>
+    <message>Authentication is required to enroll or delete a fingerprint.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_self_keep</allow_active></defaults>
+  </action>
+  <action id="net.reactivated.fprint.device.setusername">
+    <description>Manage another user's Egis fingerprints</description>
+    <message>Administrator authentication is required to manage another user's fingerprints.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+</policyconfig>

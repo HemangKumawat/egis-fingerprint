@@ -1,0 +1,18 @@
+[package]
+name = "pam-egis"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-2.0-or-later"
+publish = false
+
+[lib]
+name = "pam_egis"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+egis-daemon = { path = "../daemon" }
+libc = "=0.2.190"
+tokio = { version = "=1.53.1", features = ["rt", "time"] }
+zbus = { version = "=5.19.0", default-features = false, features = ["tokio"] }
+

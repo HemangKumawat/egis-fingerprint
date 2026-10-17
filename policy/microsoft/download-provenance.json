@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://www.microsoft.com/pkiops/certs/Windows%20Hello%202096ADCC%20CA%202021.crt",
+    "final_url": "https://www.microsoft.com/pkiops/certs/Windows%20Hello%202096ADCC%20CA%202021.crt",
+    "file": "policy/microsoft/Windows-Hello-2096ADCC-CA-2021.crt",
+    "bytes": 967,
+    "sha256": "810c763fa29398d9ed3f85201b839cc450aeb0029284bc39030b33cd2532545b"
+  },
+  {
+    "url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%202096ADCC%20CA%202021.crl",
+    "final_url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%202096ADCC%20CA%202021.crl",
+    "file": "policy/microsoft/Windows-Hello-2096ADCC-CA-2021.crl",
+    "bytes": 323,
+    "sha256": "e94c6ca22a436d2d910a332d81481d1a1791b0fe13b6ad336275c97d106d343b"
+  },
+  {
+    "url": "https://www.microsoft.com/pkiops/certs/Windows%20Hello%20Secure%20Devices%20PCA%202018.crt",
+    "final_url": "https://www.microsoft.com/pkiops/certs/Windows%20Hello%20Secure%20Devices%20PCA%202018.crt",
+    "file": "policy/microsoft/Windows-Hello-Secure-Devices-PCA-2018.crt",
+    "bytes": 1114,
+    "sha256": "dbfc7be1149785b5fd98a995b83184f51de39e9b277be287082f57514007c9c1"
+  },
+  {
+    "url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%20Secure%20Devices%20PCA%202018.crl",
+    "final_url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%20Secure%20Devices%20PCA%202018.crl",
+    "file": "policy/microsoft/Windows-Hello-Secure-Devices-PCA-2018.crl",
+    "bytes": 402,
+    "sha256": "a7efae49d20a187241de6b74dde36beb7f5a17533067d3e70e25dcc013ee341e"
+  },
+  {
+    "url": "https://www.microsoft.com/pkiops/certs/Microsoft%20ECC%20Devices%20Root%20Certificate%20Authority%202017.crt",
+    "final_url": "https://www.microsoft.com/pkiops/certs/Microsoft%20ECC%20Devices%20Root%20Certificate%20Authority%202017.crt",
+    "file": "policy/microsoft/Microsoft-ECC-Devices-Root-Certificate-Authority-2017.crt",
+    "bytes": 804,
+    "sha256": "4c25971e3bdde59d178f7a5ef62561e9e88edd93c274ddaa522840cd4b4b517e"
+  },
+  {
+    "url": "https://www.microsoft.com/pkiops/crl/Microsoft%20ECC%20Devices%20Root%20Certificate%20Authority%202017.crl",
+    "final_url": "https://www.microsoft.com/pkiops/crl/Microsoft%20ECC%20Devices%20Root%20Certificate%20Authority%202017.crl",
+    "file": "policy/microsoft/Microsoft-ECC-Devices-Root-Certificate-Authority-2017.crl",
+    "bytes": 419,
+    "sha256": "d1142f5330aa8ddf51dbfbb6c925581f510893c77a99e302dd511c57ab03136e"
+  }
+]

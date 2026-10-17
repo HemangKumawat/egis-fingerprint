@@ -1,0 +1,20 @@
+Egis fingerprint. Rust implementation copyright (C) 2026 Hemang Kumawat.
+Core/driver/store/daemon: LGPL-2.1-or-later. PAM: GPL-2.0-or-later.
+D-Bus configuration and polkit policy: fprintd-derived, GPL-2.0-or-later.
+PAM messages/retry behavior credit Daniel Drake and Bastien Nocera.
+
+Protocol constants/framing/order: Joshua Grisham's LGPL egismoc driver,
+libfprint MR !547 commit 2d7c5277de08c6b29b3fac7447f17a516fbc4d1c.
+SDCP: Joshua Grisham, Benjamin Berg and Microsoft (MIT specification/vectors).
+Galaxy Book Python prototypes: protocol research reference only. No Python
+prototype implementation or C fingerprint implementation ships in the package.
+See source prototype/PROVENANCE.md for source-permission boundaries.
+
+Hyprland lock-notify wire declarations: Maximilian Seidler, BSD-3-Clause.
+Complete third-party notices and GPL/LGPL/Microsoft/protocol notices are installed
+in /usr/share/licenses/egis-fingerprint. Exact locked sources: prototype/Cargo.lock.
+
+Microsoft public PKI certificates and CRLs: www.microsoft.com/pkiops/certs/ and
+/pkiops/crl/; download-provenance.json records URLs, hashes and byte lengths.
+Firmware approval is empty by default. The exact model-expiry exception does not
+establish historical revocation; that remains UNKNOWN. Zero-nonce fallback is off.

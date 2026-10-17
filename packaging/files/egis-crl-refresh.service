@@ -1,0 +1,41 @@
+[Unit]
+Description=Validate and atomically refresh Egis Microsoft certificate revocation lists
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/egisctl refresh-crls
+User=root
+Group=root
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/etc/egis-fingerprint/microsoft
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+TimeoutStartSec=30s
+Restart=on-failure
+RestartSec=10min
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+RestrictNamespaces=true
+LockPersonality=true
+ProtectKernelLogs=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+InaccessiblePaths=/run/dbus
+IPAddressDeny=localhost link-local multicast
+# Permit this host's systemd-resolved stub; deny other loopback destinations.
+IPAddressAllow=127.0.0.53/32
+LimitCORE=0

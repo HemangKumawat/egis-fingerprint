@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "roots": [
+    {
+      "file": "microsoft/Microsoft-ECC-Devices-Root-Certificate-Authority-2017.crt",
+      "sha256": "4c25971e3bdde59d178f7a5ef62561e9e88edd93c274ddaa522840cd4b4b517e"
+    }
+  ],
+  "intermediates": [
+    {
+      "file": "microsoft/Windows-Hello-Secure-Devices-PCA-2018.crt",
+      "sha256": "dbfc7be1149785b5fd98a995b83184f51de39e9b277be287082f57514007c9c1"
+    },
+    {
+      "file": "microsoft/Windows-Hello-2096ADCC-CA-2021.crt",
+      "sha256": "810c763fa29398d9ed3f85201b839cc450aeb0029284bc39030b33cd2532545b"
+    }
+  ],
+  "crls": [
+    {
+      "file": "microsoft/Microsoft-ECC-Devices-Root-Certificate-Authority-2017.crl",
+      "issuer_certificate_sha256": "4c25971e3bdde59d178f7a5ef62561e9e88edd93c274ddaa522840cd4b4b517e",
+      "download_url": "https://www.microsoft.com/pkiops/crl/Microsoft%20ECC%20Devices%20Root%20Certificate%20Authority%202017.crl",
+      "minimum_crl_number": "2c"
+    },
+    {
+      "file": "microsoft/Windows-Hello-Secure-Devices-PCA-2018.crl",
+      "issuer_certificate_sha256": "dbfc7be1149785b5fd98a995b83184f51de39e9b277be287082f57514007c9c1",
+      "download_url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%20Secure%20Devices%20PCA%202018.crl",
+      "minimum_crl_number": "2b"
+    },
+    {
+      "file": "microsoft/Windows-Hello-2096ADCC-CA-2021.crl",
+      "issuer_certificate_sha256": "810c763fa29398d9ed3f85201b839cc450aeb0029284bc39030b33cd2532545b",
+      "download_url": "https://www.microsoft.com/pkiops/crl/Windows%20Hello%202096ADCC%20CA%202021.crl",
+      "minimum_crl_number": "3d"
+    }
+  ],
+  "approved_models": [
+    "3d054403606d061dc469673fd1fee6a6f8a55a3e48933eac23567d4e00b0dbae"
+  ],
+  "approved_firmware": [],
+  "model_expiry_exception": {
+    "certificate_sha256": "3d054403606d061dc469673fd1fee6a6f8a55a3e48933eac23567d4e00b0dbae",
+    "reason": "Owner-authorized exact expired ETU905A80-E model certificate exception. Its historical leaf revocation status is UNKNOWN: current CRLs may omit expired certificates. Issuer validity, constraints, signatures and current intermediate revocation checks remain mandatory."
+  },
+  "zero_nonce_firmware_fallback": null
+}

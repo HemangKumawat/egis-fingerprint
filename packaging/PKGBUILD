@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Standalone source release. Credits: Joshua Grisham, Benjamin Berg, Microsoft SDCP.
+pkgname=egis-fingerprint
+pkgver=0.4.0
+pkgrel=3
+pkgdesc='Rust Egis 0582 fingerprint service with SDCP attestation'
+url='https://github.com/HemangKumawat/egis-fingerprint'
+arch=('x86_64')
+license=('LGPL-2.1-or-later' 'GPL-2.0-or-later' 'MIT' 'Apache-2.0' 'BSD-3-Clause' 'Unicode-3.0')
+depends=('glibc' 'gcc-libs' 'pam' 'dbus' 'polkit' 'systemd')
+optdepends=('kitty: fingerprint sudo in local terminals; otherwise password'
+            'hyprland: compositor lock truth; otherwise password'
+            'quickshell: native lock fingerprint; otherwise password'
+            'tmux: fingerprint in local tmux; otherwise password'
+            'tailscale: validate explicitly trusted root-capable remote origins')
+makedepends=('cargo' 'python')
+provides=('fprintd=1.94.5')
+conflicts=('fprintd')
+backup=('etc/egis-fingerprint/policy.json'
+        'etc/egis-fingerprint/trusted-origins.json'
+        'etc/egis-fingerprint/microsoft/Microsoft-ECC-Devices-Root-Certificate-Authority-2017.crl'
+        'etc/egis-fingerprint/microsoft/Windows-Hello-Secure-Devices-PCA-2018.crl'
+        'etc/egis-fingerprint/microsoft/Windows-Hello-2096ADCC-CA-2021.crl')
+options=('!debug' '!strip')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('2f99668b7e83fc92403e708f2fee8a2a62215d43c0bbb318cf5b36267df78cec')
+
+prepare() {
+    cd "$srcdir/$pkgname-$pkgver/prototype"
+    export CARGO_TARGET_DIR="$srcdir/target"
+    cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+build() {
+    cd "$srcdir/$pkgname-$pkgver/prototype"
+    export CARGO_TARGET_DIR="$srcdir/target"
+    cargo build --workspace --release --locked --offline -j2
+}
+check() {
+    cd "$srcdir/$pkgname-$pkgver/prototype"
+    export CARGO_TARGET_DIR="$srcdir/target"
+    # Ignored private-bus/namespace suites are documented in prototype/README.md.
+    # Ordinary tests include recorded SDCP frames; none opens a USB device.
+    cargo test --workspace --locked --offline -j2
+    python ../packaging/generate-notices.py --check
+}
+package() {
+    local project="$srcdir/$pkgname-$pkgver"
+    local release="$srcdir/target/release"
+    [[ -x "$release/egis-daemon" && -x "$release/egisctl" && -f "$release/libpam_egis.so" ]] || return 1
+    install -Dm755 "$release/egis-daemon" "$pkgdir/usr/bin/egis-daemon"
+    install -Dm755 "$release/egisctl" "$pkgdir/usr/bin/egisctl"
+    ln -s egisctl "$pkgdir/usr/bin/fprintd-list"
+    install -Dm755 "$release/libpam_egis.so" "$pkgdir/usr/lib/security/pam_fprintd.so"
+    install -Dm644 "$project/packaging/files/fprintd.service" "$pkgdir/usr/lib/systemd/system/fprintd.service"
+    install -Dm644 "$project/packaging/files/egis-crl-refresh.service" "$pkgdir/usr/lib/systemd/system/egis-crl-refresh.service"
+    install -Dm644 "$project/packaging/files/egis-crl-refresh.timer" "$pkgdir/usr/lib/systemd/system/egis-crl-refresh.timer"
+    install -Dm644 "$project/packaging/files/net.reactivated.Fprint.service" "$pkgdir/usr/share/dbus-1/system-services/net.reactivated.Fprint.service"
+    install -Dm644 "$project/packaging/files/net.reactivated.Fprint.conf" "$pkgdir/usr/share/dbus-1/system.d/net.reactivated.Fprint.conf"
+    install -Dm644 "$project/packaging/files/net.reactivated.fprint.device.policy" "$pkgdir/usr/share/polkit-1/actions/net.reactivated.fprint.device.policy"
+    install -Dm644 "$project/policy/policy.json" "$pkgdir/etc/egis-fingerprint/policy.json"
+    install -Dm644 "$project/policy/trusted-origins.json" "$pkgdir/etc/egis-fingerprint/trusted-origins.json"
+    install -Dm644 "$project/THIRD-PARTY-NOTICES" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES"
+    install -Dm644 "$project/COPYING.GPL-2.0" "$pkgdir/usr/share/licenses/$pkgname/COPYING.GPL-2.0"
+    local file
+    for file in "$project"/policy/microsoft/*.crt "$project"/policy/microsoft/*.crl; do
+        install -Dm644 "$file" "$pkgdir/etc/egis-fingerprint/microsoft/$(basename "$file")"
+    done
+    install -Dm644 "$project/prototype/crates/daemon/protocols/LICENSE.hyprland-lock-notify" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.hyprland-lock-notify"
+    install -Dm644 "$project/prototype/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+    install -Dm644 "$project/prototype/LICENSE.microsoft-sdcp" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.microsoft-sdcp"
+    install -Dm644 "$project/packaging/files/PROVENANCE" "$pkgdir/usr/share/doc/$pkgname/PROVENANCE"
+    install -Dm644 "$project/policy/microsoft/download-provenance.json" "$pkgdir/usr/share/doc/$pkgname/download-provenance.json"
+}

@@ -1,0 +1,43 @@
+[Unit]
+Description=Pure Rust Egis fingerprint authentication candidate
+After=dbus.service
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+[Service]
+Type=dbus
+BusName=net.reactivated.Fprint
+ExecStart=/usr/bin/egis-daemon --system
+# Root is the system service default; User= with NNP loses CAP_SETUID on systemd 261.
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=30s
+NotifyAccess=main
+LimitCORE=0
+StateDirectory=egis-fingerprint
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=/run/user
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ProtectControlGroups=true
+NoNewPrivileges=true
+# setuid/setgid queries, their cleanup, cross-user /proc and local socket traversal.
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_KILL CAP_SYS_PTRACE CAP_DAC_OVERRIDE
+RestrictNamespaces=true
+LockPersonality=true
+RestrictSUIDSGID=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+TimeoutStopSec=5s

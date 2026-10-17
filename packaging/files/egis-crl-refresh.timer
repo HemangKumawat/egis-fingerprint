@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh signed Egis Microsoft CRLs hourly with failed-fetch retries
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=10m
+AccuracySec=1m
+Persistent=true
+Unit=egis-crl-refresh.service
+
+[Install]
+WantedBy=timers.target

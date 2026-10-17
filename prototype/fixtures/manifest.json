@@ -1,0 +1,22 @@
+[
+  {
+    "source": "tests/egismoc/custom.pcapng",
+    "sha256": "2d10da4c3cd57d6220b8c4bc2f8e1e011f55779b9cf3bb14ec44d01bf3fbf48d",
+    "frames": 348
+  },
+  {
+    "source": "tests/egismoc-05a1/custom.pcapng",
+    "sha256": "4c05996ee4199174fe442a4eb4d7e1f1200e1b92d8da780c9abb21bf0eb9a8a0",
+    "frames": 242
+  },
+  {
+    "source": "tests/egismoc-0586/custom.pcapng",
+    "sha256": "2f273d9d05d377dcf2f2f1f1fb832f7c2773c460228345ad249735771d426730",
+    "frames": 362
+  },
+  {
+    "source": "tests/egismoc-0587/custom.pcapng",
+    "sha256": "63a1189341119c8da5f8ebfe5f970e7405cc57e22caea21d90a9daf37c13b209",
+    "frames": 362
+  }
+]
