@@ -8,11 +8,11 @@ publish = false
 
 [dependencies]
 egis-offline-core = { path = "../.." }
-nusb = { version = "=0.2.7", features = ["tokio"] }
-tokio = { version = "=1.53.1", features = ["macros", "rt", "time", "sync"] }
+nusb = { version = "=0.2.9", features = ["tokio"] }
+tokio = { version = "=1.54.1", features = ["macros", "rt", "time", "sync"] }
 
 [dev-dependencies]
-tokio = { version = "=1.53.1", features = ["test-util"] }
+tokio = { version = "=1.54.1", features = ["test-util"] }
 der = "=0.7.10"
 p256 = { version = "=0.13.2", features = ["ecdh", "ecdsa"] }
 x509-cert = "=0.2.5"

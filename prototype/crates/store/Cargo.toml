@@ -10,5 +10,5 @@ publish = false
 egis-offline-core = { path = "../.." }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
-rustix = { version = "=1.1.5", features = ["fs", "process"] }
-zeroize = "=1.9.1"
+rustix = { version = "=1.1.6", features = ["fs", "process"] }
+zeroize = "=1.9.2"
