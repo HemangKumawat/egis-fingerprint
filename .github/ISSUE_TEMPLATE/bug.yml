@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible bug
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: e.g. Linux x86_64, Arch / Ubuntu 24.04, Rust 1.85 / Python 3.12, commit or release tag
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: What happened and how to reproduce it
+      description: Include the exact command, minimal input, expected behavior, and observed output.
+    validations:
+      required: true
