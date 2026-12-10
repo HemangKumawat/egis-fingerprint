@@ -1,4 +1,6 @@
-# Supply-chain-hardened Dependabot configuration (Omacom / cooldowns.dev pattern).
+# Supply-chain-hardened Dependabot config (Omacom / cooldowns.dev pattern).
+# Tracks github-actions only, grouped into one weekly PR with a 7-day release cooldown
+# (security advisories bypass cooldown automatically). Keeps PR queues quiet.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -13,18 +15,3 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-
-  - package-ecosystem: cargo
-    directory: /prototype
-    schedule:
-      interval: weekly
-      day: monday
-      time: "07:00"
-      timezone: Europe/Berlin
-    cooldown:
-      default-days: 7
-    groups:
-      minor-and-patch:
-        update-types:
-          - minor
-          - patch
